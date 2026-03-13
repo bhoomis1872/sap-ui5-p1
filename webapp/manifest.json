@@ -16,6 +16,17 @@
       "toolsId": "08e5dc87-f778-443d-9522-703ae6ea6376"
     }
   },
+  "dataSources": {
+      "mainService": {
+        "uri": "/v2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
   "sap.ui": {
     "technology": "UI5",
     "icons": {
@@ -51,8 +62,14 @@
         "settings": {
           "bundleName": "project1.i18n.i18n"
         }
-      }
-    },
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+    }
+    
+      },
     "resources": {
       "css": [
         {
