@@ -1,0 +1,93 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="editDialog"
+        title="Edit Dialog"
+    >
+        <VBox id="box_1">
+            <Label
+                id="text_id"
+                class="sapUiSmallMarginBegin"
+                text="Enter Employee Id"
+                required="true"
+            />
+            <Input
+                id="inpt_1"
+                class="sapUiSmallMarginBegin"
+                width="40%"
+                value="{AddModel>/id}"
+            />
+        </VBox>
+        <VBox id="box_2">
+            <Label
+                id="text_name"
+                class="sapUiSmallMarginBegin"
+                text="Enter Employee Name"
+                 required="true"
+            />
+            <Input
+                id="inpt_2"
+                class="sapUiSmallMarginBegin"
+                width="40%"
+                value="{AddModel>/name}"
+            />
+        </VBox>
+
+        <VBox id="box_3">
+            <Label
+                id="text_sal"
+                class="sapUiSmallMarginBegin"
+                text="Enter Employee Salary"
+                required="true"
+            />
+            <Input
+                id="inpt_3"
+                class="sapUiSmallMarginBegin"
+                width="40%"
+                value="{AddModel>/salary}"
+            />
+        </VBox>
+        <VBox id="box_4">
+            <Label
+                id="label_1"
+                class="sapUiSmallMarginBegin"
+                text="Country"
+                required="true"
+            />
+            <ComboBox
+                id="country_box"
+                selectedKey="{AddModel>/country}"
+                class="sapUiSmallMarginBegin"
+                items="{
+					path: 'countryModel>/Countries', length:250,
+					sorter: { path: 'text' }
+				}"
+                width="40%"
+            >
+                <core:Item
+                    id="item1"
+                    key="{countryModel>key}"
+                    text="{countryModel>text}"
+                />
+            </ComboBox>
+        </VBox>
+        <beginButton>
+            <Button
+                id="dialogbtn_1"
+                text="Submit"
+                press=".submitDialog"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="dialogbtn_2"
+                text="Cancel"
+                press=".closeDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
+
+

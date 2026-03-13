@@ -1,0 +1,211 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+<Page id="page" title="{i18n>title}">
+
+<content>
+
+<VBox class="sapUiSmallMargin">
+
+<Label text="Current Date"/>
+<Text id="currentDateText"/>
+
+<Label text="Select Date"/>
+
+<!-- Username -->
+<Label text="{i18n>lbla}" labelFor="input-a"/>
+<Input
+    id="input-a"
+    placeholder="Enter Username"
+    required="true"/>
+
+<!-- Password -->
+<Label text="{i18n>lblb}" design="Bold"/>
+<Input
+    id="input-b"
+    type="Password"
+    placeholder="Enter Password"/>
+
+<!-- Confirm Password -->
+<Label text="{i18n>lblc}"/>
+<Input
+    id="input-c"
+    type="Password"
+    placeholder="Confirm Password"/>
+
+<!-- Date Picker -->
+<Label text="Select Date"/>
+<DatePicker
+    id="datePicker"
+    displayFormat="dd-MM-yyyy"
+    valueFormat="yyyy-MM-dd"/>
+
+    <Button
+    text="Capture Date"
+    type="Emphasized"
+    press="onCaptureDate"/>
+
+    <Text id="dateText"/>
+
+<!-- Checkbox -->
+<HBox>
+<CheckBox text="Option A" selected="true"/>
+<CheckBox text="Option B"/>
+</HBox>
+
+<!-- Text -->
+<Text
+textAlign="Center"
+text="Lorem ipsum dolor sit amet, consectetur adipiscing elit."/>
+
+<!-- Toolbar -->
+<Toolbar>
+
+<Button
+icon="sap-icon://account"
+type="Transparent"
+press="onPress"/>
+
+<Button
+text="Go to Second View"
+press="onNavigate"/>
+
+<Button
+text="Success"
+type="Accept"
+press="onPressSuccess"/>
+
+<Button
+text="Reject"
+type="Reject"
+press="onPressReject"/>
+
+<ToolbarSpacer/>
+
+<Button
+text="Dialog"
+press="onDefaultDialogPress"/>
+
+</Toolbar>
+
+<!-- Message Buttons -->
+
+<Button
+text="Show Message Toast"
+press="handleMessageToastPress"/>
+
+<Button
+text="Confirm"
+press="onConfirmationMessageBoxPress"/>
+
+<Button
+text="Alert"
+press="onAlertMessageBoxPress"/>
+
+<Button
+text="Click to open Dialog"
+press="onPressDialog"/>
+
+<Button
+text="Click to edit Employee Dialog"
+press="onPressEditDialog"/>
+
+<Link
+text="Open message box"
+press="handleLinkPress"/>
+
+<!-- Employee List -->
+
+<List
+headerText="Employee List"
+items="{Items>/}"
+mode="SingleSelectMaster"
+select="onPersonSelect">
+
+<StandardListItem
+title="{ path: 'Items>Name', formatter: '.formatter.toUpper' }"
+description="{ path: 'Items>Email', formatter: '.formatter.emailFormat' }"
+info="{ path: 'Items>Tel', formatter: '.formatter.phoneFormat' }"/>
+
+</List>
+
+<!-- Radio Buttons -->
+
+<Label text="Default RadioButton use"/>
+
+<RadioButtonGroup>
+
+<RadioButton text="Option 1" selected="true"/>
+<RadioButton text="Option 2"/>
+<RadioButton text="Option 3"/>
+
+</RadioButtonGroup>
+
+<!-- ComboBox -->
+
+<Label text="{i18n>lblComboBox}" design="Bold"/>
+
+<ComboBox items="{countries>/Countries}">
+
+<core:Item
+key="{countries>key}"
+text="{countries>text}"/>
+
+</ComboBox>
+
+<!-- Element Binding -->
+
+<Label text="{i18n>lblElementBindingExample}" design="Bold"/>
+
+<l:VerticalLayout binding="{Items>/0/Address}">
+
+<Text text="{Items>street}"/>
+<Text text="{Items>city}"/>
+<Text text="{Items>country}"/>
+
+</l:VerticalLayout>
+
+<!-- Aggregation Binding -->
+
+<Label text="{i18n>lblAggregationBindingExample}" design="Bold"/>
+
+<List items="{Items>/}">
+
+<ObjectListItem
+title="{ path: 'Items>Name', formatter: '.formatter.toUpper' }"/>
+
+</List>
+
+<!-- Property Binding -->
+
+<Label text="{i18n>lblPropertyBindingExample}" design="Bold"/>
+
+<Text
+text="{ path: 'Items>/0/Name', formatter: '.formatter.toUpper' }"/>
+
+</VBox>
+
+</content>
+
+<footer>
+
+<Toolbar>
+
+<ToolbarSpacer/>
+
+<Button
+type="Emphasized"
+text="{i18n>btnSave}"
+press="onSave"/>
+
+</Toolbar>
+
+</footer>
+
+</Page>
+
+</mvc:View>

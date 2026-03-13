@@ -1,0 +1,12 @@
+/* Enter your custom styles here */
+
+.myCustomCSS>.sapMBtnInner{
+    background-color: #f4f4f4;
+    color: black;
+    border:0px solid #ababab;
+    border-bottom: 3px solid;
+    border-color: red;
+    border-radius: 0.2rem;
+    color: blue;
+}
+
