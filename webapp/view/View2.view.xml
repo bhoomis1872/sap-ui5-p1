@@ -4,7 +4,7 @@
     xmlns:m="sap.m"
     xmlns:fb="sap.ui.comp.filterbar"
     xmlns="sap.ui.table"
-    controllerName="project1.controller.Bhoomi"
+    controllerName="project1.controller.View2"
 >
     <m:Page
         id="detailPage"
@@ -85,16 +85,25 @@
                 selectionMode="Single"
             >
                 <extension>
-                    <m:OverflowToolbar
-                        id="tableToolbarId"
-                        style="Clear"
-                    >
-                        <m:Title
-                            id="title"
-                            text="Sub Account Details"
-                        />
-                    </m:OverflowToolbar>
-                </extension>
+    <m:OverflowToolbar
+        id="tableToolbarId"
+        style="Clear"
+    >
+        <m:Title
+            id="title"
+            text="Sub Account Details"
+        />
+
+        <m:ToolbarSpacer/>
+
+        <m:Button
+            id="navButton"
+            text="Go to Products"
+            press="onNavToView3"
+            type="Emphasized"
+        />
+    </m:OverflowToolbar>
+  </extension>
 
                 <columns>
                     <Column

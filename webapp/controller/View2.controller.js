@@ -7,12 +7,19 @@ sap.ui.define([
 ], function (Controller, JSONModel, MessageToast, MessageBox, UIComponent) {
     "use strict";
 
-    return Controller.extend("project1.controller.View1", {
+    return Controller.extend("project1.controller.View2", {
 
         onInit: function () {
 
+            // Load Subaccount JSON data
+            var oModel = new JSONModel(sap.ui.require.toUrl("project1/model/SubaccountDetails.json"));
+
+            oModel.attachRequestCompleted(function () {
+                this.getView().setModel(oModel);
+            }.bind(this));
+
             // Employee JSON Model
-            var oModel = new JSONModel([
+            var oEmployeeModel = new JSONModel([
                 {
                     Name: "Jacob",
                     Tel: "+121212121212",
@@ -35,7 +42,7 @@ sap.ui.define([
                 }
             ]);
 
-            this.getView().setModel(oModel, "Items");
+            this.getView().setModel(oEmployeeModel, "Items");
 
             // ComboBox Model
             var oComboModel = new JSONModel({
@@ -47,6 +54,7 @@ sap.ui.define([
             });
 
             this.getView().setModel(oComboModel, "countries");
+
         },
 
         onPressSuccess: function () {
@@ -98,37 +106,44 @@ sap.ui.define([
             MessageBox.success("Data saved successfully!");
         },
 
-        // Navigation to second view
-        onNavigate: function () {
+        // Navigation to View3
+        onNavToView3: function () {
 
             var oRouter = UIComponent.getRouterFor(this);
+            oRouter.navTo("RouteView3");
 
-            var sMessage = "Welcome to the second view";
+        },
 
-            oRouter.navTo("RouteView2", {
-                data: sMessage
+        // Back to View1
+        onNavPress: function () {
+
+            var oRouter = UIComponent.getRouterFor(this);
+            oRouter.navTo("RouteView1");
+
+        },
+
+        // Open Fragment Dialog
+        onPressDialog: function () {
+
+            if (!this.pDialog) {
+                this.pDialog = this.loadFragment({
+                    name: "project1.view.fragment.EmployeeAddDetails"
+                });
+            }
+
+            this.pDialog.then(function (oDialog) {
+                oDialog.open();
             });
 
         },
-        onPressDialog: function() {
-            //alert("Hello you hvae pressed dialog button");
 
-if (!this.pDialog) {
-    this.pDialog = this.loadFragment({
-        name: "project1.view.fragment.EmployeeAddDetails"
-    });
-   }
-     this.pDialog.then(function(oDialog) {
-     oDialog.open();
-});
-        },
         submitDialog: function () {
             alert("I am Add Dialog");
         },
-        cancelDialog: function() {
+
+        cancelDialog: function () {
             alert("It is incorrect");
         }
-
 
     });
 

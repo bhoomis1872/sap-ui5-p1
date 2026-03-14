@@ -16,8 +16,8 @@ server:
             - /test-resources
           url: https://ui5.sap.com
 
-          backened:
-          - path: /v2
+        backend:
+          - path: /V2
             url: https://services.odata.org
             destination: Northwind
     - name: fiori-tools-appreload

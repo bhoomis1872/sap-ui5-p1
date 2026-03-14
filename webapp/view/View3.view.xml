@@ -1,0 +1,23 @@
+<mvc:View
+   controllerName="project1.controller.View3"
+   xmlns:mvc="sap.ui.core.mvc"
+   xmlns="sap.m">
+
+   <Page title="Products">
+      <content>
+
+         <List
+            id="productList"
+            items="{path:'/Products'}">
+
+            <StandardListItem 
+               title="{ProductName}"
+               description="Price: {UnitPrice}"
+               info="{QuantityPerUnit}" />
+
+         </List>
+
+      </content>
+   </Page>
+
+</mvc:View>

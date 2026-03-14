@@ -14,11 +14,10 @@
       "id": "@sap/generator-fiori:basic",
       "version": "1.20.1",
       "toolsId": "08e5dc87-f778-443d-9522-703ae6ea6376"
-    }
-  },
-  "dataSources": {
+    },
+    "dataSources": {
       "mainService": {
-        "uri": "/v2/Northwind/Northwind.svc/",
+        "uri": "/V2/Northwind/Northwind.svc/",
         "type": "OData",
         "settings": {
           "annotations": [],
@@ -26,7 +25,8 @@
           "odataVersion": "2.0"
         }
       }
-    },
+    }
+  },
   "sap.ui": {
     "technology": "UI5",
     "icons": {
@@ -67,9 +67,8 @@
         "dataSource": "mainService",
         "preload": true,
         "settings": {}
-    }
-    
-      },
+      }
+    },
     "resources": {
       "css": [
         {
@@ -96,11 +95,19 @@
           "target": [
             "TargetView1"
           ]
-        },{
+        },
+        {
           "name": "RouteView2",
           "pattern": "RouteView2/{data}",
           "target": [
             "TargetView2"
+          ]
+        },
+        {
+          "name": "RouteView3",
+          "pattern": "View3",
+          "target": [
+            "TargetView3"
           ]
         }
       ],
@@ -109,9 +116,14 @@
           "id": "View1",
           "name": "View1"
         },
-        "TargetView2":{
+        "TargetView2": {
           "id": "View2",
-          "name": "Bhoomi",
+          "name": "View2",
+          "viewType": "XML"
+        },
+        "TargetView3": {
+          "id": "View3",
+          "name": "View3",
           "viewType": "XML"
         }
       }

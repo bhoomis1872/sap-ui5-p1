@@ -9,7 +9,8 @@ sap.ui.define([
     "sap/m/Label",
     "sap/m/VBox",
     "sap/ui/core/format/DateFormat",
-    "project1/model/formatter"
+    "project1/model/formatter",
+    "sap/ui/core/UIComponent"
 ], function (
     Controller,
     MessageToast,
@@ -21,7 +22,8 @@ sap.ui.define([
     Label,
     VBox,
     DateFormat,
-    formatter
+    formatter,
+    UIComponent
 ) {
     "use strict";
 
@@ -47,10 +49,16 @@ sap.ui.define([
 
         },
 
-        // Navigation button
+        // 🔹 Navigation from View1 → View2
         onNavigate: function () {
 
-            MessageToast.show("Navigation button clicked");
+            MessageToast.show("Navigating to View2");
+
+            var oRouter = UIComponent.getRouterFor(this);
+
+            oRouter.navTo("RouteView2", {
+                data: "welcome"
+            });
 
         },
 
@@ -92,166 +100,10 @@ sap.ui.define([
 
         },
 
-        // Default dialog
-        onDefaultDialogPress: function () {
-
-            var oDialog = new Dialog({
-                title: "Simple Dialog",
-                content: new Text({
-                    text: "This is a default dialog example."
-                }),
-
-                beginButton: new Button({
-                    text: "OK",
-                    press: function () {
-                        oDialog.close();
-                    }
-                }),
-
-                endButton: new Button({
-                    text: "Cancel",
-                    press: function () {
-                        oDialog.close();
-                    }
-                }),
-
-                afterClose: function () {
-                    oDialog.destroy();
-                }
-            });
-
-            oDialog.open();
-
-        },
-
         // Message Toast
         handleMessageToastPress: function () {
 
             MessageToast.show("This is a Message Toast");
-
-        },
-
-        // Confirmation message box
-        onConfirmationMessageBoxPress: function () {
-
-            MessageBox.confirm("Are you sure?", {
-                title: "Confirmation",
-                onClose: function (oAction) {
-                    MessageToast.show("Action: " + oAction);
-                }
-            });
-
-        },
-
-        // Alert message box
-        onAlertMessageBoxPress: function () {
-
-            MessageBox.alert("This is an alert message!", {
-                title: "Alert"
-            });
-
-        },
-
-        // Custom dialog
-        onPressDialog: function () {
-
-            var oDialog = new Dialog({
-                title: "User Dialog",
-
-                content: new VBox({
-                    items: [
-                        new Label({ text: "Name" }),
-                        new Input(),
-                        new Label({ text: "Email" }),
-                        new Input()
-                    ]
-                }),
-
-                beginButton: new Button({
-                    text: "Submit",
-                    press: function () {
-                        MessageToast.show("Submitted");
-                        oDialog.close();
-                    }
-                }),
-
-                endButton: new Button({
-                    text: "Cancel",
-                    press: function () {
-                        oDialog.close();
-                    }
-                }),
-
-                afterClose: function () {
-                    oDialog.destroy();
-                }
-
-            });
-
-            oDialog.open();
-
-        },
-
-        // Edit employee dialog
-        onPressEditDialog: function () {
-
-            var oDialog = new Dialog({
-                title: "Edit Employee",
-
-                content: new VBox({
-                    items: [
-
-                        new Label({ text: "Employee Name" }),
-                        new Input(),
-
-                        new Label({ text: "Email" }),
-                        new Input(),
-
-                        new Label({ text: "Phone" }),
-                        new Input()
-
-                    ]
-                }),
-
-                beginButton: new Button({
-                    text: "Update",
-                    press: function () {
-                        MessageToast.show("Employee Updated");
-                        oDialog.close();
-                    }
-                }),
-
-                endButton: new Button({
-                    text: "Cancel",
-                    press: function () {
-                        oDialog.close();
-                    }
-                }),
-
-                afterClose: function () {
-                    oDialog.destroy();
-                }
-
-            });
-
-            oDialog.open();
-
-        },
-
-        // Link press
-        handleLinkPress: function () {
-
-            MessageBox.information("This is a message box triggered from link.");
-
-        },
-
-        // Employee list selection
-        onPersonSelect: function (oEvent) {
-
-            var oItem = oEvent.getParameter("listItem");
-            var sName = oItem.getTitle();
-
-            MessageToast.show("Selected: " + sName);
 
         },
 
