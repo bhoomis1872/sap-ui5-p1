@@ -4,6 +4,13 @@
    xmlns="sap.m">
 
    <Page title="Products">
+
+      <headerContent>
+         <Button 
+            text="Go to View 4"
+            press="onNavToView4"/>
+      </headerContent>
+
       <content>
 
          <List

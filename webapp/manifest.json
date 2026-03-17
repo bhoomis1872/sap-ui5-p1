@@ -77,62 +77,76 @@
       ]
     },
     "routing": {
-      "config": {
-        "routerClass": "sap.m.routing.Router",
-        "controlAggregation": "pages",
-        "controlId": "app",
-        "transition": "slide",
-        "type": "View",
-        "viewType": "XML",
-        "path": "project1.view",
-        "async": true,
-        "viewPath": "project1.view"
-      },
-      "routes": [
-        {
-          "name": "RouteView1",
-          "pattern": ":?query:",
-          "target": [
-            "TargetView1"
-          ]
-        },
-        {
-          "name": "RouteView2",
-          "pattern": "RouteView2/{data}",
-          "target": [
-            "TargetView2"
-          ]
-        },
-        {
-          "name": "RouteView3",
-          "pattern": "View3",
-          "target": [
-            "TargetView3"
-          ]
-        }
-      ],
-      "targets": {
-        "TargetView1": {
-          "id": "View1",
-          "name": "View1"
-        },
-        "TargetView2": {
-          "id": "View2",
-          "name": "View2",
-          "viewType": "XML"
-        },
-        "TargetView3": {
-          "id": "View3",
-          "name": "View3",
-          "viewType": "XML"
-        }
-      }
+  "config": {
+    "routerClass": "sap.m.routing.Router",
+    "controlAggregation": "pages",
+    "controlId": "app",
+    "transition": "slide",
+    "type": "View",
+    "viewType": "XML",
+    "path": "project1.view",
+    "async": true,
+    "viewPath": "project1.view"
+  },
+  "routes": [
+    {
+      "name": "RouteView1",
+      "pattern": ":?query:",
+      "target": [
+        "TargetView1"
+      ]
     },
-    "rootView": {
-      "viewName": "project1.view.App",
-      "type": "XML",
-      "id": "App",
-      "async": true
+    {
+      "name": "RouteView2",
+      "pattern": "RouteView2/{data}",
+      "target": [
+        "TargetView2"
+      ]
+    },
+    {
+      "name": "RouteView3",
+      "pattern": "View3",
+      "target": [
+        "TargetView3"
+      ]
+    },
+    {
+      "name": "RouteView4",
+      "pattern": "View4",
+      "target": [
+        "TargetView4"
+      ]
+    }
+  ],
+  "targets": {
+    "TargetView1": {
+      "id": "View1",
+      "name": "View1"
+    },
+    "TargetView2": {
+      "id": "View2",
+      "name": "View2",
+      "viewType": "XML"
+    },
+    "TargetView3": {
+      "id": "View3",
+      "name": "View3",
+      "viewType": "XML"
+    },
+    "TargetView4": {
+      "id": "View4",
+      "name": "View4",
+      "viewType": "XML"
     }
   }
+},
+
+"rootView": {
+  "viewName": "project1.view.App",
+  "type": "XML",
+  "id": "App",
+  "async": true
+}
+
+}
 }

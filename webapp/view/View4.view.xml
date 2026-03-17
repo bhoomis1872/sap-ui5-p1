@@ -1,0 +1,69 @@
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    controllerName="project1.controller.View4"
+    height="100%"
+>
+    <!-- use this to make the table occupy the available screen height -->
+    <VBox fitContainer="true">
+        <VBox>
+            <!-- Smart Filter Bar -->
+            <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+                entitySet="Employees"
+                useToolbar="true"
+                liveMode="true"
+            >
+                <smartFilterBar:controlConfiguration>
+                    <smartFilterBar:ControlConfiguration
+                        key="EmployeeID"
+                        label="Employee ID"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        key="FirstName"
+                        label="First Name"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        key="LastName"
+                        label="Last Name"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        key="City"
+                        label="City"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        key="Country"
+                        label="Country"
+                        visibleInAdvancedArea="true"
+                    />
+                </smartFilterBar:controlConfiguration>
+            </smartFilterBar:SmartFilterBar>
+
+            <!-- Smart Table -->
+            <smartTable:SmartTable
+                id="smartTable"
+                entitySet="Employees"
+                smartFilterId="smartFilterBar"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                useTablePersonalisation="true"
+                header="Employees"
+                enableAutoBinding="true"
+                requestAtLeastFields="EmployeeID"
+                initiallyVisibleFields="EmployeeID"
+            />
+        </VBox>
+    </VBox>
+</mvc:View>
